@@ -19,4 +19,20 @@ Open `index.html`, or run `python3 -m http.server`.
 3. Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
 
 ## Add a language
-Add one line to `js/languages.js`. For right-to-left scripts, also add the code to `rtl` in `js/app.js`, and update the "22" in the text.
+Add one line to `assets/js/languages.js`. For right-to-left scripts, also add the code to `rtl` in `assets/js/app.js`, and update the "22" in the text.
+
+## Project structure
+```
+index.html
+assets/
+  css/style.css
+  images/favicon.svg
+  images/apple-touch-icon.png
+  js/app.js
+  js/languages.js
+README.md
+.nojekyll
+```
+
+## Copyright
+© 2026 Muhammad Danish Riaz. All rights reserved.

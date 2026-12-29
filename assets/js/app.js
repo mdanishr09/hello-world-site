@@ -33,7 +33,11 @@ $('say').onclick=()=>{
   if(!s||(!v&&s.getVoices().length)){$('msg').textContent=`This device has no ${cur.en} voice.`;return}
   const u=new SpeechSynthesisUtterance(cur.hi);u.lang=cur.c;if(v)u.voice=v;s.cancel();s.speak(u);
 };
-$('theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}};
+const root=document.documentElement,system=matchMedia('(prefers-color-scheme:dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':system.matches;
+const syncTheme=()=>$('theme').setAttribute('aria-checked',isDark());
+$('theme').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';syncTheme();try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+system.addEventListener('change',syncTheme);syncTheme();
 
 const cv=$('globe'),g=cv.getContext('2d'),rad=Math.PI/180,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function project(lat,lon,R){
@@ -41,6 +45,7 @@ function project(lat,lon,R){
   const x=Math.cos(a)*Math.sin(o),y=Math.sin(a),z=Math.cos(a)*Math.cos(o);
   return[R+x*R*.88,R-(y*Math.cos(t)-z*Math.sin(t))*R*.88,y*Math.sin(t)+z*Math.cos(t)];
 }
+let frame=0,visible=true;
 function draw(){
   if(target){const d=((target[0]-rot)%360+540)%360-180;rot+=d*(still?1:.08);tilt+=(target[1]-tilt)*(still?1:.08);if(Math.abs(d)<.3)target=null}
   else if(!drag&&!still)rot+=.08;
@@ -58,9 +63,10 @@ function draw(){
     const[x,y,z]=project(l.lat,l.lon,R);if(z<=0)continue;
     dots.push({x,y,l});
     g.fillStyle=l===cur?'#ffb627':'#fff';g.beginPath();g.arc(x,y,l===cur?9:5,0,7);g.fill();
-    if(l===cur){g.font='600 16px system-ui';g.textAlign='center';g.fillStyle='#fff';g.fillText(l.name,x,y-16)}
+    if(l===cur){g.font='600 16px system-ui';g.textAlign='center';g.fillStyle='#fff';const half=g.measureText(l.name).width/2+4;g.fillText(l.name,Math.max(half,Math.min(w-half,x)),Math.max(18,y-16))}
   }
-  if(visible)requestAnimationFrame(draw);
+  cancelAnimationFrame(frame);
+  if(visible)frame=requestAnimationFrame(draw);
 }
 cv.onpointerdown=e=>{drag={x:e.clientX,start:e.clientX};target=null;cv.setPointerCapture(e.pointerId)};
 cv.onpointermove=e=>{if(drag){rot+=(e.clientX-drag.x)*.4;drag.x=e.clientX}};
@@ -88,7 +94,6 @@ function quiz(){
     quiz();
   })));
 }
-let visible=true;
 new IntersectionObserver(([e])=>{const was=visible;visible=e.isIntersecting;if(visible&&!was)draw()}).observe(cv);
 cv.onkeydown=e=>{const m={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];
   if(!m)return;e.preventDefault();target=null;rot+=m[0];tilt=Math.max(-60,Math.min(60,tilt+m[1]))};
