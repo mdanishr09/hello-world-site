@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hello, World! in your language</title>
+<meta name="description" content="Say Hello, World in 22 languages. Spin the globe, listen, share and play a guessing game.">
+<meta property="og:title" content="Hello, World! in your language">
+<meta property="og:description" content="Greetings in 22 languages on a spinnable globe.">
+<link rel="icon" href="favicon.svg">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Noto+Nastaliq+Urdu:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#pick">Skip to languages</a>
+<main>
+<header><strong>Hello, World!</strong><button id="theme">Switch theme</button></header>
+<section class="hero">
+  <div>
+    <h1 id="hello" aria-live="polite"></h1>
+    <p id="why"></p>
+    <p id="time"></p>
+    <div class="row">
+      <button class="main" id="say">Listen</button>
+      <button id="copy">Copy</button>
+      <button id="share">Share link</button>
+      <button id="rand">Surprise me</button>
+      <button id="auto">Use my location</button>
+    </div>
+    <p id="msg" role="status"></p>
+    <p id="fact"></p>
+  </div>
+  <div><canvas id="globe" tabindex="0" role="application" aria-label="Globe of languages. Drag or use the arrow keys to spin, tap a dot to choose."></canvas></div>
+</section>
+<h2 id="pick">Choose your language</h2>
+<input id="find" type="search" placeholder="Search, e.g. Hindi or 日本語" aria-label="Search languages">
+<p id="none" hidden>No language matches. Try its English name.</p>
+<div class="row" id="langs"></div>
+<h2>Guess the language</h2>
+<section class="quiz">
+  <p id="q"></p>
+  <div class="row" id="opts"></div>
+  <p id="score" role="status">Pick the language of this greeting.</p>
+</section>
+<footer><span>“Hello, world” was made famous by Kernighan and Ritchie’s 1978 book on C.</span><span>Your location never leaves your device.</span></footer>
+<noscript>Please turn on JavaScript to see the greetings.</noscript>
+</main>
+<script src="js/languages.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
